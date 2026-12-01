@@ -23,6 +23,11 @@ Tips: (1) Undercook noodles 30 seconds; they finish in the broth. (2) Serve only
 
 
 def main() -> None:
+    # Gate check: the sealed scorer only accepts 1-1000 UTF-8 chars,
+    # not only whitespace. Fail loudly here instead of shipping a
+    # text the judge will never see.
+    if not 1 <= len(RECIPE) <= 1000 or not RECIPE.strip():
+        raise SystemExit(f"recipe is {len(RECIPE)} chars; gate needs 1-1000")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
